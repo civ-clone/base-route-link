@@ -8,8 +8,9 @@ export declare const isRoute: (
 ) => (tile: Tile, tileImprovement: TileImprovement) => boolean;
 /**
  * The rules that keep `network` up to date, by forgetting its labels (`RouteNetwork#invalidate`) when one of `Routes`
- *  (the road and railroad classes) is built, pillaged or removed, and when a city is founded, captured or destroyed.
- *  Ids are `<prefix>/built`, `/pillaged`, `/removed`, `/city-created`, `/city-captured` and `/city-destroyed`.
+ *  (the road and railroad classes) is built, pillaged or removed, and when a city is founded, captured, handed over
+ *  (`City#transfer`) or destroyed. Ids are `<prefix>/built`, `/pillaged`, `/removed`, `/city-created`,
+ *  `/city-captured`, `/city-transferred` and `/city-destroyed`.
  *
  * Forgetting is cheap: the next query floods its component again.
  */
