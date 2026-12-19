@@ -2,6 +2,7 @@ import Built from '@civ-clone/core-tile-improvement/Rules/Built';
 import CityCaptured from '@civ-clone/core-city/Rules/Captured';
 import CityCreated from '@civ-clone/core-city/Rules/Created';
 import CityDestroyed from '@civ-clone/core-city/Rules/Destroyed';
+import CityTransferred from '@civ-clone/core-city/Rules/Transferred';
 import Criterion from '@civ-clone/core-rule/Criterion';
 import Effect from '@civ-clone/core-rule/Effect';
 import Pillaged from '@civ-clone/core-tile-improvement/Rules/Pillaged';
@@ -22,8 +23,9 @@ export const isRoute =
 
 /**
  * The rules that keep `network` up to date, by forgetting its labels (`RouteNetwork#invalidate`) when one of `Routes`
- *  (the road and railroad classes) is built, pillaged or removed, and when a city is founded, captured or destroyed.
- *  Ids are `<prefix>/built`, `/pillaged`, `/removed`, `/city-created`, `/city-captured` and `/city-destroyed`.
+ *  (the road and railroad classes) is built, pillaged or removed, and when a city is founded, captured, handed over
+ *  (`City#transfer`) or destroyed. Ids are `<prefix>/built`, `/pillaged`, `/removed`, `/city-created`,
+ *  `/city-captured`, `/city-transferred` and `/city-destroyed`.
  *
  * Forgetting is cheap: the next query floods its component again.
  */
@@ -41,6 +43,7 @@ export const routeNetworkRules = (
     new Removed(`${prefix}/removed`, route, invalidate),
     new CityCreated(`${prefix}/city-created`, invalidate),
     new CityCaptured(`${prefix}/city-captured`, invalidate),
+    new CityTransferred(`${prefix}/city-transferred`, invalidate),
     new CityDestroyed(`${prefix}/city-destroyed`, invalidate),
   ];
 };

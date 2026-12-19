@@ -284,6 +284,16 @@ describe('RouteNetwork', (): void => {
     expect(network.link(player, at(1, 0), at(7, 0))).to.equal(NONE);
   });
 
+  it('should see a city handed over', (): void => {
+    const { at, cities, network } = setUp(['.crrcrrc.', '.........']);
+
+    expect(network.link(player, at(1, 0), at(7, 0))).to.equal(ROAD);
+
+    cities[1].transfer(rival);
+
+    expect(network.link(player, at(1, 0), at(7, 0))).to.equal(NONE);
+  });
+
   it("should give a city's link to its owner's capital", (): void => {
     const { at, cities, network } = setUp(['.crrc..c.', '.........']),
       [capital, joined, alone] = cities;
